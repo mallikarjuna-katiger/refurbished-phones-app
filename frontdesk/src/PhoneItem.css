@@ -1,0 +1,204 @@
+/* ---------- Animated Neon Wave Background ---------- */
+body, .phone-dashboard {
+  background: #0f0c29;
+  overflow-x: hidden;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  padding: 20px;
+  color: #e0e0e0;
+  position: relative;
+}
+
+/* Moving neon wave layers */
+body::before, body::after {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(0,255,255,0.05),
+    rgba(0,255,255,0.05) 2px,
+    transparent 2px,
+    transparent 20px
+  );
+  animation: waveMove 20s linear infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::after {
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(255,0,255,0.05),
+    rgba(255,0,255,0.05) 2px,
+    transparent 2px,
+    transparent 20px
+  );
+  animation-duration: 35s;
+}
+
+/* Smooth gradient pulsation */
+@keyframes waveMove {
+  0% { transform: translate(0,0) rotate(0deg); }
+  50% { transform: translate(20%, 20%) rotate(45deg); }
+  100% { transform: translate(0,0) rotate(0deg); }
+}
+
+/* ---------- Dashboard Title ---------- */
+.dashboard-title {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #00f5ff;
+  text-shadow: 0 0 10px #00f5ff, 0 0 20px #00d9ff;
+}
+
+/* ---------- Cards ---------- */
+.phone-card, .add-phone-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 0 15px rgba(0, 245, 255, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Card neon pulse effect */
+.phone-card::before, .add-phone-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0,255,255,0.15) 0%, transparent 70%);
+  animation: pulse 4s infinite;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(0); opacity: 0.3; }
+  50% { transform: scale(1); opacity: 0.6; }
+}
+
+/* Hover card lift */
+.phone-card:hover, .add-phone-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 0 30px rgba(0, 245, 255, 0.6);
+}
+
+/* ---------- Card Details ---------- */
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.details .badge {
+  background: linear-gradient(135deg, #00f5ff, #00d9ff);
+  color: #000;
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 0 8px rgba(0, 245, 255, 0.6);
+}
+
+.details .price {
+  margin-left: auto;
+  font-weight: 700;
+  font-size: 16px;
+  color: #00f5ff;
+  text-shadow: 0 0 10px rgba(0, 245, 255, 0.7);
+}
+
+/* ---------- Inputs ---------- */
+.input {
+  width: 100%;
+  padding: 6px 10px;
+  margin-bottom: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  font-size: 14px;
+  background: rgba(0, 0, 0, 0.2);
+  color: #fff;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.input:focus {
+  border-color: #00f5ff;
+  box-shadow: 0 0 8px rgba(0, 245, 255, 0.5);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Buttons ---------- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.btn {
+  flex: 1 1 auto;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 0 2px rgba(0,0,0,0.4);
+  transition: all 0.3s ease;
+  min-width: 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn.save {
+  background: linear-gradient(135deg, #00ff85, #00c96f);
+  box-shadow: 0 0 12px #00ff85;
+}
+.btn.save:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 0 25px #00ff85, 0 0 30px rgba(0, 201, 111, 0.5);
+}
+
+.btn.edit {
+  background: linear-gradient(135deg, #00d9ff, #0066ff);
+  box-shadow: 0 0 12px #00d9ff;
+}
+.btn.edit:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 0 25px #00d9ff, 0 0 30px rgba(0, 100, 255, 0.5);
+}
+
+.btn.delete {
+  background: linear-gradient(135deg, #ff0066, #ff3366);
+  box-shadow: 0 0 12px #ff3366;
+}
+.btn.delete:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 0 25px #ff3366, 0 0 30px rgba(255, 51, 102, 0.5);
+}
+
+.btn.cancel {
+  background: linear-gradient(135deg, #999, #666);
+  box-shadow: 0 0 8px #888;
+}
+.btn.cancel:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 0 12px #aaa;
+}

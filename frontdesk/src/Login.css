@@ -1,0 +1,102 @@
+/* ---------- Full Page ---------- */
+.login-page {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center; /* centers vertically */
+  background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #0f0c29);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  font-family: 'Inter', sans-serif;
+  color: #fff;
+  overflow: hidden;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------- Centered Wrapper ---------- */
+.login-card-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ---------- Card ---------- */
+.login-card {
+  z-index: 2;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  padding: 30px 40px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(0,255,255,0.3), 0 0 40px rgba(255,0,255,0.2);
+  border: 1px solid rgba(0,255,255,0.2);
+  position: relative;
+}
+
+/* ---------- Inputs ---------- */
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(0,0,0,0.3);
+  color: #fff;
+  outline: none;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.input:focus {
+  border-color: #00f5ff;
+  box-shadow: 0 0 10px #00f5ff;
+  background: rgba(0,0,0,0.5);
+}
+
+/* ---------- Login Button ---------- */
+.btn.login {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #00ff85, #00c96f);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 12px #00ff85;
+}
+
+.btn.login:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #00ff85, 0 0 35px rgba(0,201,111,0.5);
+}
+
+.btn.login:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Floating Phones ---------- */
+.phone-img {
+  position: absolute;
+  width: 80px;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.1s ease-out;
+}
+
+.phone-img.interactive:hover {
+  opacity: 0.35;
+  filter: drop-shadow(0 0 10px cyan) drop-shadow(0 0 10px magenta);
+}

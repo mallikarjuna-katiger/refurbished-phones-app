@@ -1,0 +1,4 @@
+brand,model_name,storage,color,condition,base_price,stock,discontinued,tags,min_profit_amount,price_x,price_y,price_z
+Apple,iPhone 12,128GB,Black,AS_NEW,400,5,false,"popular,5G",20,,,
+Samsung,Galaxy S21,256GB,Silver,GOOD,350,0,false,"out-of-stock",15,,,
+Nokia,3310,16MB,Blue,SCRAP,10,50,true,"legacy",0,,,

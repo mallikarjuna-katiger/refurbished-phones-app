@@ -1,0 +1,232 @@
+/* ---------- General ---------- */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Orbitron', sans-serif;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ---------- Main Page ---------- */
+.main-page {
+  width: 100%;
+  max-width: 1600px;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Page Title */
+.page-title {
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+  color: #00ffff;
+  text-shadow: 0 0 15px #00ffff, 0 0 25px #ff00ff;
+}
+
+/* ---------- Grid Layout ---------- */
+.phones-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  justify-items: center;
+  align-items: start;
+}
+
+/* ---------- Phone Card ---------- */
+.phone-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(0,0,0,0.35);
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid rgba(0,255,255,0.2);
+  box-shadow: 0 0 25px rgba(0,255,255,0.2), 0 0 35px rgba(255,0,255,0.1);
+  transition: all 0.3s ease;
+  width: 100%;
+  max-width: 220px;
+  position: relative;
+}
+
+.phone-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 35px cyan, 0 0 45px magenta, 0 0 60px #00ffff50 inset;
+}
+
+.phone-card.editing {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid #00ffff;
+}
+
+/* ---------- Phone Image & Neon Glow ---------- */
+.phone-image-wrapper {
+  position: relative;
+  width: 120px;
+  height: 140px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.phone-image-wrapper img.phone-image {
+  width: 100px;
+  height: auto;
+  border-radius: 12px;
+  z-index: 2;
+  transition: transform 0.3s ease;
+}
+
+.phone-image-wrapper:hover img.phone-image {
+  transform: scale(1.1) rotate(-3deg);
+}
+
+.phone-image-wrapper .neon-glow {
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,255,255,0.35), transparent 60%);
+  filter: blur(18px);
+  z-index: 1;
+  animation: floatNeon 4s ease-in-out infinite alternate;
+}
+
+.phone-image-wrapper::after {
+  content: "";
+  position: absolute;
+  width: 140%;
+  height: 140%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,0,255,0.25), transparent 60%);
+  filter: blur(20px);
+  z-index: 0;
+  animation: floatNeon 5s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes floatNeon {
+  0% { transform: translateY(0px) rotate(0deg); opacity: 0.7; }
+  50% { transform: translateY(-8px) rotate(10deg); opacity: 0.9; }
+  100% { transform: translateY(0px) rotate(0deg); opacity: 0.7; }
+}
+
+/* ---------- Phone Details ---------- */
+.details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.details strong {
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.details span {
+  margin: 2px 0;
+  font-size: 0.95rem;
+}
+
+.badge {
+  background: #00ffff50;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.price {
+  font-weight: bold;
+  color: #ff00ff;
+  font-size: 1.05rem;
+}
+
+/* ---------- Action Buttons ---------- */
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s ease;
+  color: #fff;
+  text-shadow: 0 0 5px #fff;
+}
+
+.btn.edit {
+  background: #00bfff;
+}
+
+.btn.edit:hover {
+  box-shadow: 0 0 10px #00bfff, 0 0 20px #00ffff;
+}
+
+.btn.delete {
+  background: #ff1493;
+}
+
+.btn.delete:hover {
+  box-shadow: 0 0 10px #ff1493, 0 0 20px #ff69b4;
+}
+
+.btn.save {
+  background: #32cd32;
+}
+
+.btn.save:hover {
+  box-shadow: 0 0 10px #32cd32, 0 0 20px #7fff00;
+}
+
+.btn.cancel {
+  background: #ffa500;
+}
+
+.btn.cancel:hover {
+  box-shadow: 0 0 10px #ffa500, 0 0 20px #ffd700;
+}
+
+.btn.add {
+  background: #00ffff;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.btn.add:hover {
+  box-shadow: 0 0 15px #00ffff, 0 0 25px #ff00ff;
+}
+
+/* ---------- Add Phone Card ---------- */
+.add-phone-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid #00ffff;
+  box-shadow: 0 0 20px rgba(0,255,255,0.2);
+}
+
+.add-phone-card input,
+.add-phone-card select {
+  margin: 5px 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #00ffff;
+  background: rgba(0,0,0,0.3);
+  color: #fff;
+}
+
+.add-phone-card input::placeholder {
+  color: #aaa;
+}
